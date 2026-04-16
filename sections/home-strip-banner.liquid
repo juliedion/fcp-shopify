@@ -1,0 +1,41 @@
+<div data-section-id="{{ section.id }}" data-section-type="banner-image" class="home-strip-banner-img">
+ {% if section.settings.link_1 != blank %}<a class="" href="{{ section.settings.link_1 }}">{% endif%}
+      {% if section.settings.image_1 != blank %}
+      <img src="{{ section.settings.image_1 | img_url: 'master' }}" alt="{{ section.settings.title_1 }}" />
+      {% else %}
+         <img src="//via.placeholder.com/1080x74">
+      {% endif%}           
+      {% if section.settings.link_1 != blank %}  </a>
+      {% endif%}
+</div>
+
+
+
+{% schema %}
+{
+"name": "Banner Image",
+"class": "index-section",
+"settings": [ 
+  {
+  "type": "image_picker",
+  "id": "image_1",
+  "label": "Image",
+"info": "Size: 900x500"
+  },    
+ 
+  {
+  "type": "url",
+  "id": "link_1",
+  "label": "Link URL"
+  }
+  
+  ],
+  "presets": [
+  {
+  "name": "Banner Image",
+  "category": "Image",
+  "blocks": []
+  }
+  ]
+  }
+{% endschema %}

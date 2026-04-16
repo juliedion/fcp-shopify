@@ -1,0 +1,71 @@
+
+{% if settings.collection_sidebar_use == "left_sidebar"  %}
+{% assign mid_width = "grid__item wide--four-fifths post-large--four-fifths" %}
+{% elsif settings.collection_sidebar_use == "both_sidebar" %}
+{% assign mid_width = "grid__item wide--three-fifths post-large--three-fifths" %}
+{% endif %}
+<div class="grid__item">
+  <div class="collection-products">
+   {% if settings.collection_sidebar_use == "left_sidebar" or settings.collection_sidebar_use == "both_sidebar" %}    
+    <div class="grid__item wide--one-fifth post-large--one-fifth large--hide medium-down--hide left-sidebar">
+      {% include 'collection-sidebar' %}
+    </div>
+    {% endif %}
+    <div class="{{ mid_width }} sidebar-hidden"> 
+
+      <div class="collection-list">
+        <div class="grid-uniform grid-link__container col-main">  
+          {% paginate collection.products by 8 %}    
+          {% include 'tool-list' %}          
+          <div class="product-list-view">
+            {% if collection.products.size > 0 %}            
+            <ul>
+              {% for product in collection.products %}
+              {% include 'product-list-item' %}
+              {% endfor %}
+            </ul>
+            {% endif %}
+
+            {% if shop.products_count == 0 %}
+            <div class="grid__item">
+              <p><em>{{ 'home_page.onboarding.no_products_html' | t }}</em></p>
+            </div>
+            {% endif %}
+          </div>
+          {% if paginate.pages > 1 %}
+          <div class="text-center padding">
+            {% include 'pagination-custom' %}
+          </div>
+          {% endif %}
+          {% endpaginate %}  
+        </div>
+      </div>
+    </div>
+    {% if settings.collection_sidebar_use == "left_sidebar" or settings.collection_sidebar_use == "both_sidebar" %}    
+    <div class="grid__item wide--hide post-large--hide left-sidebar">
+      {% include 'collection-sidebar' %}
+    </div>
+    {% endif %}
+    {% if settings.collection_sidebar_use == "right_sidebar" or settings.collection_sidebar_use == "both_sidebar" %}
+    {% unless  settings.collection_sidebar_use == "both_sidebar" %}
+    <div class="sidebar-hidden" style="display:none;">
+      {% include 'collection-sidebar' %}
+    </div>    
+    {% endunless %}
+    
+    <div class="grid__item wide--one-fifth post-large--one-fifth">
+      <div class="homepage_sidebar right-sidebar">
+        {% section 'home-sidebar-icon-text' %}
+        {% section 'home-sidebar-promoimage_2' %}
+        {% section 'home-sidebar-featured-products' %} 
+        {% section 'brands' %}
+        {% section 'home-sidebar-tags' %}                        
+        {% section 'home-sidebar-instagram' %}            
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+
+
