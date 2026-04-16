@@ -3,7 +3,7 @@
       {% if section.settings.image_1 != blank %}
       <img src="{{ section.settings.image_1 | img_url: 'master' }}" alt="{{ section.settings.title_1 }}" />
       {% else %}
-         <img src="//via.placeholder.com/1080x74">
+         <img src="{{ 'demo_bg.jpg' | asset_url }}" alt="Promotional Banner" style="width:100%;object-fit:cover;max-height:120px;">
       {% endif%}           
       {% if section.settings.link_1 != blank %}  </a>
       {% endif%}
